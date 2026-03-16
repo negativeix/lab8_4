@@ -1,21 +1,29 @@
 #include "../src/symbols.h"
 #include <stdio.h>
 
-int main() {
+int main()
+{
+    printf("Running symbol table tests...\n");
 
-    printf("Running symbol table test...\n");
+    symbols_init();
 
-    SymbolTable table;
+    symbols_add("loop", 100);
+    symbols_add("end", 200);
 
-    init_symbols(&table);
+    int a = symbols_find("loop");
+    int b = symbols_find("end");
 
-    add_symbol(&table, "loop", 16);
+    if (a == 100)
+        printf("PASS loop -> 100\n");
+    else
+        printf("FAIL loop\n");
 
-    int addr = find_symbol(&table, "loop");
+    if (b == 200)
+        printf("PASS end -> 200\n");
+    else
+        printf("FAIL end\n");
 
-    printf("Symbol loop address: %d\n", addr);
-
-    printf("Symbol table test finished.\n");
+    printf("Symbol table tests finished.\n");
 
     return 0;
 }

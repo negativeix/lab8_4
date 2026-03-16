@@ -1,18 +1,24 @@
 #include "../src/instr_table.h"
 #include <stdio.h>
 
-int main() {
+int main()
+{
+    printf("Running instruction table tests...\n");
 
-    printf("Running instruction table test...\n");
+    Instruction *i = find_instruction("add");
 
-    Instr *i = find_instr("add");
-
-    if (i != NULL)
-        printf("Instruction 'add' found\n");
+    if (i)
+    {
+        printf("PASS found instruction: %s\n", i->name);
+        printf("format: %d\n", i->format);
+        printf("opcode: %d\n", i->opcode);
+    }
     else
-        printf("Instruction 'add' not found\n");
+    {
+        printf("FAIL instruction not found\n");
+    }
 
-    printf("Instruction table test finished.\n");
+    printf("Instruction table tests finished.\n");
 
     return 0;
 }

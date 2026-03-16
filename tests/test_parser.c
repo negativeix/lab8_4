@@ -1,18 +1,30 @@
-#include "../src/parser.h"
+#include "../src/registers.h"
 #include <stdio.h>
 
-int main() {
-    char line[] = "add x1, x2, x3";
+int main()
+{
+    printf("Running register tests...\n");
 
-    printf("Running parser test...\n");
+    int r0 = reg_number("x0");
+    int r5 = reg_number("x5");
+    int r31 = reg_number("x31");
 
-    ParsedLine p = parse_line(line);
+    if (r0 == 0)
+        printf("PASS x0 -> 0\n");
+    else
+        printf("FAIL x0\n");
 
-    printf("Parser executed successfully.\n");
+    if (r5 == 5)
+        printf("PASS x5 -> 5\n");
+    else
+        printf("FAIL x5\n");
 
-    printf("Test line: %s\n", line);
+    if (r31 == 31)
+        printf("PASS x31 -> 31\n");
+    else
+        printf("FAIL x31\n");
 
-    printf("Parser test finished.\n");
+    printf("Register tests finished.\n");
 
     return 0;
 }

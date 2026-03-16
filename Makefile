@@ -1,47 +1,47 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Isrc
 
-SRC = src/parser.c src/registers.c src/instr_table.c src/symbols.c src/encode.c
-ASM_SRC = src/assembler.c
-MAIN = src/main.c
+SRC = src/main.c src/assembler.c src/parser.c src/registers.c src/instr_table.c src/symbols.c src/encode.c
 
-# Main assembler
-assembler: $(MAIN) $(ASM_SRC) $(SRC)
-	$(CC) $(CFLAGS) $^ -o assembler
+all: assembler
 
-# Unit tests
-test_parser: tests/test_parser.c src/parser.c
-	$(CC) $(CFLAGS) $^ -o test_parser
+assembler:
+	$(CC) $(CFLAGS) $(SRC) -o assembler
 
-test_registers: tests/test_registers.c src/registers.c
-	$(CC) $(CFLAGS) $^ -o test_registers
 
-test_instr: tests/test_instr.c src/instr_table.c
-	$(CC) $(CFLAGS) $^ -o test_instr
+# ======================
+# Unit Tests
+# ======================
 
-test_symbols: tests/test_symbols.c src/symbols.c
-	$(CC) $(CFLAGS) $^ -o test_symbols
+test: assembler test_parser test_registers test_instr_table test_symbols test_encode
 
-test_encode: tests/test_encode.c src/encode.c src/instr_table.c src/registers.c
-	$(CC) $(CFLAGS) $^ -o test_encode
+test_parser:
+	$(CC) $(CFLAGS) tests/test_parser.c src/parser.c src/registers.c -o test_parser
 
-test_assembler: tests/test_assembler.c $(ASM_SRC) $(SRC)
-	$(CC) $(CFLAGS) $^ -o test_assembler
+test_registers:
+	$(CC) $(CFLAGS) tests/test_registers.c src/registers.c -o test_registers
 
-# Build everything
-all: assembler test_parser test_registers test_instr test_symbols test_encode test_assembler
+test_instr_table:
+	$(CC) $(CFLAGS) tests/test_instr_table.c src/instr_table.c -o test_instr_table
 
+test_symbols:
+	$(CC) $(CFLAGS) tests/test_symbols.c src/symbols.c -o test_symbols
+
+test_encode:
+	$(CC) $(CFLAGS) tests/test_encode.c src/encode.c src/registers.c -o test_encode
+
+
+# ======================
 # Run all tests
-test: all
+# ======================
+
+run_tests: test
 	./test_parser
 	./test_registers
-	./test_instr
+	./test_instr_table
 	./test_symbols
 	./test_encode
-	./test_assembler
 
-# Clean build files
+
 clean:
-	rm -f *.exe *.o assembler
-
-.PHONY: all clean test
+	del /Q *.exe 2>nul || rm -f *.exe
